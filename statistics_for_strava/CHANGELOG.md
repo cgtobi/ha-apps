@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.52
+
+- fix: the add-on failed to build on Dreeve v5.9.3, because upstream moved `ImageOrientation` to `App\Domain\Media` and our `UrlTwigExtension` override still imported the old location. 0.5.51 never installed; this release carries the same v5.9.3 bump with the override resynced.
+
 ## 0.5.51
 
 - feat: bump Dreeve to v5.9.3 [Changelog](https://github.com/dreeveapp/dreeve/releases)

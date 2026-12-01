@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.51
+
+- feat: bump Dreeve to v5.9.3 [Changelog](https://github.com/dreeveapp/dreeve/releases)
+
 ## 0.5.50
 
 - feat: Dreeve's errors now show up in the add-on log too, not only in `errors.log`. That file sits under `/data`, which Home Assistant gives you no way to open. Yet the login page points you there when single sign-on fails ("see errors.log for details"), and a "500" error page shows a `Reference:` code that only that file explains. Both now appear in the add-on log as `errors.ERROR: ...` lines, with the same details as the file. A 500 error includes its stack trace, so expect a longer entry when you look one up by its reference.

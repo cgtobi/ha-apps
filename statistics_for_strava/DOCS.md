@@ -278,6 +278,9 @@ Worth knowing:
   container that address is the container itself. Use the Home Assistant host's LAN address
   (`http://192.168.1.10:11434/api`), or, if `ollama` runs as another add-on, its name on the
   Supervisor network.
+- **Pick an `ollama` model that supports tool calling, ideally around 14B or larger** (Dreeve's docs
+  suggest `qwen3:14b`). The assistant reads your data through tools; small models such as `llama3.2`
+  tend to skip them and answer without looking at your activities.
 - **The key is shown in plaintext** in the admin panel's Integrations page, in a disabled field, and
   is stored in `/data/options.json` like every other option.
 

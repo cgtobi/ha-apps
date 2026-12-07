@@ -33,9 +33,13 @@ warn_msg() {
   log_msg "WARN: $*"
 }
 
-is_upstream_mutex_conflict() {
+# Upstream's ImportDataLock (v5.9.4+) throws ImportDataLockIsAlreadyAcquired:
+# 'Lock "importData" is already acquired.' The lock name is not matched, so a
+# rename upstream does not break this again. sfs-verify-overrides.sh fails the
+# build if the message disappears from upstream altogether.
+is_upstream_import_lock_conflict() {
   log_file="$1"
-  grep -Fq 'Lock "importDataOrBuildApp" is already acquired' "$log_file"
+  grep -Eq 'Lock "[^"]+" is already acquired' "$log_file"
 }
 
 run_console_command() {
@@ -45,8 +49,8 @@ run_console_command() {
     return 0
   fi
   cmd_rc=$?
-  if is_upstream_mutex_conflict "$log_file"; then
-    # Reserve rc=10 for upstream mutex contention so callers can handle it explicitly.
+  if is_upstream_import_lock_conflict "$log_file"; then
+    # Reserve rc=10 for upstream import-lock contention so callers can handle it explicitly.
     return 10
   fi
   return "$cmd_rc"
@@ -195,7 +199,7 @@ if [ "$PHASE" = "data" ] || [ "$PHASE" = "full" ]; then
       else
         RC=$?
         if [ "$RC" -eq 10 ]; then
-          warn_msg "Skipped app:cron:run-strava-import (mutex already acquired by another process)"
+          warn_msg "Skipped app:cron:run-strava-import (Dreeve's import lock is held by another import)"
         else
           warn_msg "Failed to run app:cron:run-strava-import (exit_code=${RC})"
         fi

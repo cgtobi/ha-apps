@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.53
+
+- feat: bump Dreeve to v5.9.4 [Changelog](https://github.com/dreeveapp/dreeve/releases)
+- fix: when a Dreeve import was already running at startup, the add-on log said "Failed to run app:cron:run-strava-import" instead of saying it skipped the import. v5.9.4 renamed the import lock (`Lock "importData" is already acquired.`) and the add-on still looked for the old name from before v5.2. It now recognises the lock whatever upstream calls it, and the build fails if that message disappears from upstream.
+- docs: the AI assistant section notes that `ollama` needs a model with tool calling, around 14B or larger.
+
 ## 0.5.52
 
 - fix: the add-on failed to build on Dreeve v5.9.3, because upstream moved `ImageOrientation` to `App\Domain\Media` and our `UrlTwigExtension` override still imported the old location. 0.5.51 never installed; this release carries the same v5.9.3 bump with the override resynced.

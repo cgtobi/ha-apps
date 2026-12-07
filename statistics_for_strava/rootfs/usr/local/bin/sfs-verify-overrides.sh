@@ -28,6 +28,13 @@
 #      v5.2.1 and we never mapped it, and v5.6.0 moved countries-geography.storage
 #      to %kernel.project_dir%/resources/countries while ours kept the old path.
 #
+#   4. An upstream message the runtime scripts match on disappears.
+#      sfs-reconcile-config.sh recognises "another import is already running" by
+#      the text of upstream's lock exception; if that text vanishes the match
+#      silently never fires and the log reports a failure instead of a skip.
+#      Upstream replaced the old Mutex message in v5.9.4 and the stale match went
+#      unnoticed.
+#
 # Run from the Dockerfile with the rootfs staged (not yet installed), so both
 # the upstream file and our copy are readable at once.
 #
@@ -169,5 +176,9 @@ PHP
     || fail "config/packages/flysystem.yaml drifted from upstream's storages — resync it against the current image (keys must match; only file/database directory may differ):
 $drift"
 fi
+
+# Fixed fragment only: upstream may build the message with sprintf('Lock "%s" ...').
+grep -rqF 'is already acquired' /var/www/src \
+  || fail "no 'is already acquired' message in upstream src: the import-lock matcher in sfs-reconcile-config.sh no longer matches anything, resync it"
 
 echo "sfs-verify-overrides: ok"

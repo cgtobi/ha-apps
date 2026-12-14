@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/dreeveapp/dreeve-garmin-connector:v1.0.0
+ARG BUILD_FROM=ghcr.io/dreeveapp/dreeve-garmin-connector:v1.1.0
 FROM ${BUILD_FROM}
 
 LABEL \

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.54
+
+- feat: bump Dreeve to v5.9.5 [Changelog](https://github.com/dreeveapp/dreeve/releases)
+
 ## 0.5.53
 
 - feat: bump Dreeve to v5.9.4 [Changelog](https://github.com/dreeveapp/dreeve/releases)

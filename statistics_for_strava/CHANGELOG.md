@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.55
+
+- feat: bump Dreeve to v5.9.6 [Changelog](https://github.com/dreeveapp/dreeve/releases)
+- fix: v5.9.6 escapes activity and segment titles in the title links (`UrlTwigExtension`), and the add-on's patched copy of that file still rendered them raw. The copy is resynced, so the fix applies here too.
+
 ## 0.5.54
 
 - feat: bump Dreeve to v5.9.5 [Changelog](https://github.com/dreeveapp/dreeve/releases)
